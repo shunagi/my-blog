@@ -1,4 +1,5 @@
 import { sveltekit } from '@sveltejs/kit/vite';
+import { wgslVitePlugin } from '@vgpu/wgsl/loader-vite';
 import { defineConfig } from 'vite';
 
 // sanitize-html (CJS) は ESM 専用の htmlparser2@12 を require() するが、
@@ -24,7 +25,7 @@ const SANITIZE_HTML_DEPS = [
 
 // dev サーバーで noExternal にすると CJS がそのまま評価され require is not defined になるため、ビルド時のみ適用する
 export default defineConfig(({ command }) => ({
-	plugins: [sveltekit()],
+	plugins: [wgslVitePlugin(), sveltekit()],
 	ssr: {
 		noExternal: command === 'build' ? SANITIZE_HTML_DEPS : []
 	}
