@@ -1,14 +1,17 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
 	import type { Blog } from '$lib/content/blog';
-	import dayjs from 'dayjs';
-	import 'dayjs/locale/ja';
-	import relativeTime from 'dayjs/plugin/relativeTime';
+	import { formatDate, formatRelative } from '$lib/date';
 
 	export let content: Blog;
 
-	dayjs.locale('ja');
-	dayjs.extend(relativeTime);
+	// 一覧はプリレンダーされるため、相対表記をビルド時に決めると古いまま配信される。
+	// HTML（クローラーが読む側）には絶対日付を出し、ブラウザで表示するときだけ相対表記に置き換える
+	let dateLabel = formatDate(content.publishedAt);
+	onMount(() => {
+		dateLabel = formatRelative(content.publishedAt);
+	});
 </script>
 
 <div>
@@ -17,9 +20,13 @@
 			<span class="text-lg">
 				{content.title}
 			</span>
-			<span class="text-sm opacity-50">
-				{dayjs(content.publishedAt).fromNow()}
-			</span>
+			<time
+				class="text-sm opacity-50"
+				datetime={content.publishedAt}
+				title={formatDate(content.publishedAt)}
+			>
+				{dateLabel}
+			</time>
 		</li>
 	</a>
 </div>

@@ -1,10 +1,13 @@
 <script lang="ts">
-	import dayjs from 'dayjs';
 	import Tag from './Tag.svelte';
 	import AuthorProfile from './AuthorProfile.svelte';
 	import type { Blog } from '$lib/content/blog';
+	import { formatDate } from '$lib/date';
 
 	export let blog: Blog;
+
+	$: published = formatDate(blog.publishedAt);
+	$: revised = formatDate(blog.revisedAt);
 </script>
 
 <article>
@@ -13,7 +16,10 @@
 			{blog.title}
 		</h1>
 		<p class="slide-enter mt-5 opacity-50" style="--enter-stage: 1;">
-			{dayjs(blog.publishedAt).format('YYYY/MM/DD')}
+			<time datetime={blog.publishedAt}>{published}</time>
+			{#if revised !== published}
+				<span class="ml-2">（更新: <time datetime={blog.revisedAt}>{revised}</time>）</span>
+			{/if}
 		</p>
 	</header>
 	<div class="slide-enter flex" style="--enter-stage: 2;">
