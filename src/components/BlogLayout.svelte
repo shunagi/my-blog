@@ -1,6 +1,7 @@
 <script lang="ts">
 	import dayjs from 'dayjs';
 	import Tag from './Tag.svelte';
+	import AuthorProfile from './AuthorProfile.svelte';
 	import type { Blog } from '$lib/content/blog';
 
 	export let blog: Blog;
@@ -29,4 +30,5 @@
 	<div>
 		<slot />
 	</div>
+	<AuthorProfile />
 </article>
