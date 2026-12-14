@@ -7,7 +7,7 @@
 	import { page } from '$app/state';
 </script>
 
-<Head {...page.data.seo} />
+<Head seo={page.data.seo} />
 <Header />
 <main class="of-x-hidden px-7 py-10">
 	<GridBackground />
