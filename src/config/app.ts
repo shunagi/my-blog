@@ -4,7 +4,7 @@ export const App = {
 	name: PUBLIC_APP_NAME,
 	url: PUBLIC_APP_URL,
 	description:
-		'京都で働くソフトウェアエンジニアです。バックエンドを中心に備忘録がメインのブログです。',
+		'ソフトウェアエンジニア兼エンジニアリングマネージャーの Shun のブログ。業務の実態をとらえたシステム設計や、組織が育つマネジメントについて、学んだことを書いています。',
 	language: 'ja'
 };
 
