@@ -19,6 +19,7 @@
 		"@tailwindcss/aspect-ratio": "^0.4.2",
 		"@types/eslint": "^9.6.0",
 		"@types/sanitize-html": "^2.16.1",
+		"@types/turndown": "^5.0.6",
 		"@vgpu/wgsl": "^0.6.0",
 		"autoprefixer": "^10.4.20",
 		"eslint": "^10.7.0",
@@ -48,6 +49,8 @@
 		"microcms-js-sdk": "^3.1.2",
 		"sanitize-html": "^2.18.1",
 		"tocbot": "^4.35.1",
+		"turndown": "^7.2.5",
+		"turndown-plugin-gfm": "^1.0.2",
 		"zenn-content-css": "^0.1.157"
 	}
 }
