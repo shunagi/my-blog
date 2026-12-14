@@ -3,6 +3,7 @@
 	import { App, Author } from '$config/app';
 	import type { Seo } from '$lib/seo';
 	import { serializeJsonLd } from '$lib/structured-data';
+	import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from '$lib/og';
 
 	export let seo: Seo;
 
@@ -30,6 +31,9 @@
 	<meta property="og:url" content={new URL(page.url.pathname, App.url).toString()} />
 	<meta property="og:description" content={seo.description} />
 	<meta property="og:image" content={seo.ogImage} />
+	<meta property="og:image:width" content={String(OG_IMAGE_WIDTH)} />
+	<meta property="og:image:height" content={String(OG_IMAGE_HEIGHT)} />
+	<meta property="og:image:alt" content={seo.pageTitle} />
 	{#if seo.article}
 		<meta property="article:published_time" content={seo.article.publishedTime} />
 		<meta property="article:modified_time" content={seo.article.modifiedTime} />

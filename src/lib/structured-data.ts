@@ -39,7 +39,7 @@ type BlogPostingInput = {
 	path: string;
 	title: string;
 	description: string;
-	image: string;
+	image: string[];
 	publishedAt: string;
 	revisedAt: string;
 	tags: string[];

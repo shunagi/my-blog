@@ -1,7 +1,12 @@
 import { App } from '$config/app';
 import { absoluteUrl, personJsonLd, websiteJsonLd, type JsonLdNode } from '$lib/structured-data';
 
-const DEFAULT_OG_IMAGE_PATH = '/ogp.webp';
+export const DEFAULT_OG_IMAGE_PATH = '/og/default.png';
+
+// 画像は記事ごとに同じ URL で配信するため、タイトル変更時に SNS 側のキャッシュを更新させるクエリを付ける
+export function articleOgImagePath(blog: { id: string; revisedAt: string }): string {
+	return `/og/blogs/${blog.id}.png?v=${new Date(blog.revisedAt).getTime()}`;
+}
 
 export type ArticleSeo = {
 	publishedTime: string;

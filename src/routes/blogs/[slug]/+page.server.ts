@@ -1,6 +1,6 @@
 import type { PageServerLoad } from './$types';
 import { App } from '$config/app';
-import { buildSeo } from '$lib/seo';
+import { articleOgImagePath, buildSeo } from '$lib/seo';
 import { absoluteUrl, blogPostingJsonLd, breadcrumbJsonLd } from '$lib/structured-data';
 import { findBy } from '$lib/server/content/blog-repository';
 import { describeBlog } from '$lib/server/content/excerpt';
@@ -12,7 +12,8 @@ export const load: PageServerLoad = async ({ params }) => {
 
 	const path = `/blogs/${blog.id}`;
 	const description = describeBlog(blog);
-	const ogImage = blog.meta?.image?.url ?? blog.eyecatch?.url;
+	const ogImage = articleOgImagePath(blog);
+	const coverImage = blog.meta?.image?.url ?? blog.eyecatch?.url;
 	const tags = blog.meta?.tags?.map((tag) => tag.name).filter(Boolean) ?? [];
 
 	return {
@@ -33,7 +34,7 @@ export const load: PageServerLoad = async ({ params }) => {
 					path,
 					title: blog.title,
 					description,
-					image: absoluteUrl(ogImage ?? '/ogp.webp'),
+					image: [absoluteUrl(ogImage), ...(coverImage ? [coverImage] : [])],
 					publishedAt: blog.publishedAt,
 					revisedAt: blog.revisedAt,
 					tags
