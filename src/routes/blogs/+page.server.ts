@@ -1,14 +1,23 @@
 import type { PageServerLoad } from './$types';
 import { buildSeo } from '$lib/seo';
-import { listBy } from '$lib/server/content/blog-repository';
+import { breadcrumbJsonLd } from '$lib/structured-data';
+import { App } from '$config/app';
+import { listAll } from '$lib/server/content/blog-repository';
 
 export const load: PageServerLoad = async () => {
-	const list = await listBy();
+	// 一覧から全記事へ内部リンクを張り、sitemap 以外からもクロールされるようにする
+	const contents = await listAll({ fields: 'id,title,publishedAt' });
 
 	return {
-		...list,
+		contents,
 		seo: buildSeo({
-			title: 'Blog'
+			title: 'Blog',
+			jsonLd: [
+				breadcrumbJsonLd([
+					{ name: App.name, path: '/' },
+					{ name: 'Blog', path: '/blogs' }
+				])
+			]
 		})
 	};
 };
