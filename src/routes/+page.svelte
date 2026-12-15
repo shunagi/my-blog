@@ -4,7 +4,7 @@
 
 <PageTitle title="shunagi" accent=".dev" />
 <p class="slide-enter" style="--enter-stage: 1;">
-	Hi! I'm Shun, a software engineer and engineering manager.
+	Hi! I'm shun, a software engineer and engineering manager.
 </p>
 <div class="slide-enter" style="--enter-stage: 2;">
 	<p>Lately, I've been interested in:</p>
