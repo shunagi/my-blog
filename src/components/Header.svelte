@@ -3,15 +3,17 @@
 	import Logo from './Logo.svelte';
 </script>
 
-<header class="z-40">
-	<div class="absolute m-5 select-none outline-none xl:fixed">
+<!-- fixed にすると本文が上にずれるため、場所を保ったまま追従する sticky で固定する。
+     透明なヘッダーが本文に重なってもクリックや選択を奪わないよう、リンク以外はポインタを通す -->
+<header class="z-40 xl:pointer-events-none xl:sticky xl:top-0">
+	<div class="pointer-events-auto absolute m-5 select-none outline-none xl:fixed">
 		<a href={resolve('/')} aria-label="shunagi.dev トップへ">
 			<Logo />
 		</a>
 	</div>
 	<nav class="nav">
 		<div class="spacer"></div>
-		<div class="right">
+		<div class="right pointer-events-auto">
 			<a href={resolve('/blogs')}> Blog </a>
 		</div>
 	</nav>
