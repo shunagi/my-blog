@@ -48,7 +48,7 @@
 		"cheerio": "^1.2.0",
 		"dayjs": "^1.11.13",
 		"microcms-js-sdk": "^3.1.2",
-		"sanitize-html": "^2.18.1",
+		"sanitize-html": "^2.18.2",
 		"satori": "^0.64.3",
 		"tocbot": "^4.35.1",
 		"turndown": "^7.2.5",
